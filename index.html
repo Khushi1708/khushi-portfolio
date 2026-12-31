@@ -257,6 +257,13 @@ section.view{scroll-margin-top:96px}
 #xc ul{list-style:none;padding:0;display:grid;gap:10px}#xc li{padding:12px 16px;border-left:3px solid var(--a);border-radius:0 12px 12px 0;background:var(--bg2)}
 .xn{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 20px;border-top:1px solid var(--ln);font-size:13px}
 @media(max-width:760px){.xp{grid-template-columns:minmax(0,1fr);height:auto}.xl{flex-direction:row;padding-bottom:8px}.xl button{width:220px}#xc{padding:22px}.xh h3{font-size:26px}.xn .btn{padding:10px 14px}}
+
+/* main repos */
+#ghr{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.rp{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:20px;background:var(--card);border:1px solid var(--ln);border-top:4px solid var(--a);transition:.3s}
+.rp:hover{transform:translateY(-5px);box-shadow:0 26px 40px -30px #5C121D}
+.rp h3{font-size:28px;line-height:1.1}.rp p{flex:1;font-size:15px}.rp small{color:var(--a);font-weight:700}
+.rp div{display:flex;gap:8px;flex-wrap:wrap}.rp .btn{padding:9px 16px;font-size:13px}
 </style></head>
 <body>
 <div id="pb"></div><div id="glow"></div>
@@ -327,7 +334,7 @@ section.view{scroll-margin-top:96px}
 <h3 class="sec">Online courses and certifications</h3><div class="two"><div class="card nl"><h3>Microsoft Learn</h3><ul class="list"><li>AI</li><li>Azure</li><li>Cybersecurity</li><li>Data</li></ul></div><div class="card nl"><h3>Coursera</h3><ul class="list"><li>Python</li><li>AI</li><li>Analytics</li></ul></div><div class="card nl"><h3>SWAYAM / NPTEL</h3><ul class="list"><li>Research Methodology</li></ul></div><div class="card nl"><h3>EduSkills</h3><ul class="list"><li>AI / ML</li><li>Data Science</li></ul></div><div class="card nl"><h3>CodeAlpha</h3><ul class="list"><li>Data Analytics</li></ul></div><div class="card nl"><h3>More certificates</h3><ul class="list"><li>Software Engineering</li><li>Implement Security for Azure</li><li>Storage for the Cloud and AI Security Engineer</li><li>Advanced Styling with Responsive Design</li><li>Deloitte Australia Data Analytics Job Simulation</li><li>AZ-305 Azure Architect Design Prerequisites</li></ul></div></div>
 <h3 class="sec">Inside the research</h3><div class="two"><div class="card nl"><h3>Verification for trustworthy AI</h3><p>The question: how can AI systems be made safer and more robust? The approach: combine formal methods with large language models. Presented at ICMSCI-2026.</p></div><div class="card nl"><h3>Catching hallucinations</h3><p>The question: when is a model’s answer unreliable? The approach: semantic entropy, backed by retrieval-based and rule-based evidence checks.</p></div></div></div></section>
 
-<section class="view pg" id="github"><div class="wrap"><h2>06 — GitHub Activity</h2><p class="sub" id="ghs">Loading public data from GitHub…</p><div class="cards" id="ghr"></div><p style="margin-top:20px"><a class="btn" href="https://github.com/Khushi1708" target="_blank" rel="noopener">View GitHub profile</a></p></div></section>
+<section class="view pg" id="github"><div class="wrap"><h2>06 — Main Repositories</h2><p class="sub" id="ghs">The projects I’d look at first.</p><div class="cards" id="ghr"></div><p style="margin-top:20px"><a class="btn" href="https://github.com/Khushi1708" target="_blank" rel="noopener">View GitHub profile</a></p></div></section>
 <section class="view pg" id="contact"><div class="wrap"><div class="contact"><h2>07 — Let’s Connect</h2><p class="sub" style="margin-top:8px">Open to internships, collaborations and research projects.</p>
 <div class="btns"><a class="btn p" href="mailto:khushiaggarwal1708@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/khushi-aggarwal77" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/Khushi1708" target="_blank" rel="noopener">GitHub</a></div><div class="cf"><input id="cfn" placeholder="Your name"><input id="cfe" placeholder="Your email"><textarea id="cfm" rows="4" placeholder="Your message"></textarea><a class="btn p" id="cfs" target="_blank" rel="noopener">Send message ✉</a></div>
 <h3 class="sec">Get in touch about</h3><div class="two"><div class="card nl"><h3>Websites</h3><p>Building, deploying or maintaining a site for your business.</p></div><div class="card nl"><h3>AI and research</h3><p>Collaborations on language model reliability or computer vision.</p></div><div class="card nl"><h3>Events and community</h3><p>Hackathons, tech fests and student initiatives.</p></div></div></div></div></section>
@@ -507,9 +514,14 @@ var cats=[['ai'],['ai'],['web'],['web'],['ai'],['data'],['ai'],['web']],cards=do
 [['all','All'],['ai','AI / ML'],['web','Web'],['data','Data']].forEach(function(c,i){var b=document.createElement('button');b.textContent=c[1];if(!i)b.className='on';b.onclick=function(){bar.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});cards.forEach(function(d,j){d.style.display=c[0]==='all'||cats[j].indexOf(c[0])>-1?'':'none'})};bar.appendChild(b)});
 var st=document.getElementById('stories');st.parentNode.insertBefore(bar,st);
 var s=document.getElementById('ghs');
-function get(u){return fetch('https://api.github.com/users/Khushi1708'+u).then(function(r){if(!r.ok)throw 0;return r.json()})}
-Promise.all([get(''),get('/repos?sort=pushed&per_page=6')]).then(function(d){s.textContent=d[0].public_repos+' public repositories · recently updated';
-d[1].forEach(function(r){var a=document.createElement('a');a.className='card';a.href=r.html_url;a.target='_blank';a.rel='noopener';var h=document.createElement('h3');h.textContent=r.name;var q=document.createElement('p');q.textContent=[r.language,r.description].filter(Boolean).join(' · ');a.append(h,q);document.getElementById('ghr').appendChild(a)})}).catch(function(){s.textContent='GitHub data could not be loaded right now. Use the profile button below.'});
+[['VeritIQ','AI-Model','Python','Detects possible LLM hallucinations with semantic entropy and evidence checks.','https://ai-model-entropy.vercel.app/'],
+['YOLO Vision','YOLO-Project','JavaScript','Object detection with the YOLOv8n model.','https://yolofeaturedproject.vercel.app/'],
+['Semantic Entropy','Semantic-Entropy','Python','A framework for detecting hallucinations and estimating uncertainty in language models.','https://hallucination-in-ai-models.streamlit.app/'],
+['Fuzzy Legal Analyzer','Crime-Radar','Python','A fuzzy-logic system that takes crime inputs and suggests legal sections.'],
+['MovieMate','Moviemate','JavaScript','A movie recommendation and discovery platform.'],
+['Secure Vision','Secure-Vision','','AI-based threat detection for images and videos.']].forEach(function(r){var a=document.createElement('article');a.className='rp';
+a.innerHTML='<h3>'+r[0]+'</h3><p>'+r[3]+'</p><small>'+(r[2]?'● '+r[2]:'')+'</small><div><a class="btn p" href="https://github.com/Khushi1708/'+r[1]+'" target="_blank" rel="noopener">View code ↗</a>'+(r[4]?'<a class="btn" href="'+r[4]+'" target="_blank" rel="noopener">Live demo ↗</a>':'')+'</div>';document.getElementById('ghr').appendChild(a)});
+s.textContent='The projects I’d look at first.';
 })();</script>
 <script>(function(){var links=[].slice.call(document.querySelectorAll('nav ul a'));
 function spy(){var cur='';links.forEach(function(a){var e=document.getElementById(a.hash.slice(1));if(e&&e.getBoundingClientRect().top<innerHeight*.4)cur=a.hash});links.forEach(function(a){a.classList.toggle('act',a.hash===cur)})}
