@@ -242,6 +242,21 @@ nav .kbtn,#mode{white-space:nowrap;border-radius:99px;transition:.25s}
 nav .kbtn:hover,#mode:hover{border-color:var(--a);color:var(--a)}
 section.view{scroll-margin-top:96px}
 @media(max-width:900px){nav .wrap{flex-direction:row;flex-wrap:wrap;justify-content:space-between;height:auto;padding:10px 12px;border-radius:24px;gap:8px}nav ul{order:3;width:100%;overflow-x:auto;margin:0}}
+
+/* experience */
+.xp{display:grid;grid-template-columns:320px minmax(0,1fr);gap:20px;height:540px}
+.xl{position:relative;overflow:auto;display:flex;flex-direction:column;gap:10px;padding-right:6px;scrollbar-width:thin}
+.xl button{flex:none;text-align:left;padding:14px 18px;border-radius:16px;border:1px solid var(--ln);background:var(--sf);color:var(--mu);font-family:inherit;cursor:pointer;transition:.25s}
+.xl button:hover{border-color:var(--a)}.xl small,.xl b,.xl span{display:block}.xl small{font-size:12px;color:var(--a);font-weight:700}.xl b{font-size:15px;color:var(--h)}.xl span{font-size:13px}
+.xl button.on{background:var(--gr);border-color:transparent}.xl button.on *{color:var(--bg)}
+.xd{display:flex;flex-direction:column;min-height:0;background:var(--card);border:1px solid var(--ln);border-radius:24px;box-shadow:0 30px 50px -40px #5C121D}
+#xc{flex:1;overflow:auto;padding:32px}
+.xh{display:flex;gap:18px;align-items:center}.xh i{flex:none;width:64px;height:64px;border-radius:18px;background:var(--gr);color:var(--bg);display:grid;place-items:center;font:600 32px 'Cormorant Garamond',serif}
+.xh small{color:var(--a);font-weight:700}.xh h3{font-size:34px;line-height:1.1}
+.xs{margin:22px 0;font-size:18px;color:var(--tx)}#xc h4{color:var(--a);margin-bottom:10px}
+#xc ul{list-style:none;padding:0;display:grid;gap:10px}#xc li{padding:12px 16px;border-left:3px solid var(--a);border-radius:0 12px 12px 0;background:var(--bg2)}
+.xn{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 20px;border-top:1px solid var(--ln);font-size:13px}
+@media(max-width:760px){.xp{grid-template-columns:minmax(0,1fr);height:auto}.xl{flex-direction:row;padding-bottom:8px}.xl button{width:220px}#xc{padding:22px}.xh h3{font-size:26px}.xn .btn{padding:10px 14px}}
 </style></head>
 <body>
 <div id="pb"></div><div id="glow"></div>
@@ -299,9 +314,7 @@ section.view{scroll-margin-top:96px}
 <h3 class="sec">How my skills come together</h3><div class="two"><div class="card nl"><h3>AI applications</h3><p>Python, LLM frameworks and agentic workflows for applications that plan and reason.</p></div><div class="card nl"><h3>Computer vision</h3><p>OpenCV and Streamlit for image and video analysis, as in Secure Vision.</p></div><div class="card nl"><h3>Websites</h3><p>HTML, CSS, JavaScript, PHP and MySQL, from design through hosting and upkeep.</p></div><div class="card nl"><h3>Data analytics</h3><p>Pandas, NumPy and Power BI for cleaning, analysing and visualising data.</p></div><div class="card nl"><h3>Robotics</h3><p>Arduino, sensors, motors and embedded programming.</p></div></div></div></section>
 
 
-<section class="view pg" id="journey"><div class="wrap"><h2>04 — Experience</h2><p class="sub">Internships and education as a storybook — use the arrows or your keyboard.</p>
-<div class="book"><div class="reel" id="reel"></div><div class="ctl"><button class="btn" id="pv">← Prev</button><div class="dots" id="dots"></div><button class="btn p" id="nx">Next →</button></div></div>
-<h3 class="sec">All roles at a glance</h3><div class="facts side" id="allx"></div></div></section>
+<section class="view pg" id="journey"><div class="wrap"><h2>04 — Experience</h2><p class="sub">Pick a role to see what I did there.</p><div class="xp"><div class="xl" id="xl"></div><div class="xd"><div id="xc" aria-live="polite"></div><div class="xn"><button class="btn" id="pv">← Previous</button><span id="xk"></span><button class="btn p" id="nx">Next →</button></div></div></div></div></section>
 
 <section class="view pg" id="impact"><div class="wrap"><h2>05 — Certifications &amp; Achievements</h2><p class="sub">Beyond the code.</p>
 <h3 class="sec">Research</h3><div class="two">
@@ -339,7 +352,6 @@ var E=[{w:"Oct 2026 – Present",h:"Web Developer",o:"BizBein Innovations Pvt. L
 {w:"June – July 2024",h:"Python Development Intern",o:"Winnovation",t:"Where the professional journey began — turning classroom Python into real programs.",l:["Developed Python applications using OOP, file handling and data structures","Debugged, tested and optimised programs following best practices"]},
 {w:"2023 – Present",h:"B.Tech, CSE (Artificial Intelligence)",o:"Desh Bhagat University, Punjab",t:"The foundation: coursework, hackathons, research and organising tech fests. Before this, Class XII at SDP College, Ludhiana (PSEB, 2023).",l:["Second Prize, Intra-University Hackathon","Organised Path Founder 3.0 and VisionTech Fest","Two research papers on trustworthy AI"]}];
 var st=document.getElementById('stories');var C=['ai-brain','object-detection','real-estate','','security-camera','finance','legal','movies'];
-document.getElementById('allx').innerHTML=E.map(function(x){return '<div><b>'+x.w+'</b><span>'+x.h+' · '+x.o+'</span></div>'}).join('');
 P.forEach(function(p,i){var d=document.createElement('article');d.className='pj'+(i<2?' big':'');
 var k=[['Problem',p.p],['What I built',p.b]];if(p.h)k.push(['How it works',p.h.join(' → ')]);
 d.innerHTML='<div class="pc">'+(C[i]?'<img src="covers/'+C[i]+'.jpg" alt="Cover art for '+p.t+'" loading="lazy">':'<b>'+p.t+'</b>')+(p.u?'<span class="live">Live</span>':'')+'</div><div class="pb"><span class="tg">'+p.g+'</span><h3>'+p.t+'</h3><p class="out">'+p.r+'</p><div class="tags">'+p.s.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div><div class="acts"><button class="btn vd">View details</button>'+(p.u?'<a class="btn p" href="'+p.u+'" target="_blank" rel="noopener">Visit live project ↗</a>':'')+'</div></div>';
@@ -351,9 +363,14 @@ dg.innerHTML='<button class="dx" aria-label="Close">×</button>'+(C[pi]?'<img sr
 if(!dg.open){dg.showModal();document.body.style.overflow='hidden'}dg.scrollTop=0}
 dg.addEventListener('click',function(e){var t=e.target;if(t===dg||t.className==='dx')dg.close();else if(t.dataset.d)show(pi+ +t.dataset.d)});
 dg.addEventListener('close',function(){document.body.style.overflow=''});
-var rl=document.getElementById('reel'),dt=document.getElementById('dots'),ci=0;
-E.forEach(function(e,i){rl.insertAdjacentHTML('beforeend','<div class="ch"><div class="n">0'+(i+1)+'</div><small>Chapter '+(i+1)+' · '+e.w+'</small><h3>'+e.h+'</h3><div class="org">'+e.o+'</div><p>'+e.t+'</p><ul>'+e.l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>');dt.appendChild(document.createElement('i'))});
-function go(n){ci=(n+E.length)%E.length;rl.style.transform='translateX(-'+ci*100+'%)';dt.querySelectorAll('i').forEach(function(x,i){x.classList.toggle('on',i===ci)})}
+var xl=document.getElementById('xl'),xc=document.getElementById('xc'),ci=0;
+E.forEach(function(e,i){var b=document.createElement('button');b.innerHTML='<small>'+e.w+'</small><b>'+e.h+'</b><span>'+e.o+'</span>';b.onclick=function(){go(i)};xl.appendChild(b)});
+function go(n){ci=(n+E.length)%E.length;var e=E[ci];
+[].forEach.call(xl.children,function(b,i){b.classList.toggle('on',i===ci);b.setAttribute('aria-pressed',i===ci)});
+xc.innerHTML='<div class="xh"><i>'+e.o.charAt(0)+'</i><div><small>'+e.w+'</small><h3>'+e.h+'</h3><span>'+e.o+'</span></div></div><p class="xs">'+e.t+'</p><h4>Highlights</h4><ul>'+e.l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>';
+xc.style.animation='none';xc.offsetWidth;xc.style.animation='in .4s';
+document.getElementById('xk').textContent=(ci+1)+' of '+E.length;
+var b=xl.children[ci];xl.scrollTo({top:b.offsetTop-xl.clientHeight/2+b.offsetHeight/2,left:b.offsetLeft-12,behavior:'smooth'})}
 document.getElementById('nx').onclick=function(){go(ci+1)};document.getElementById('pv').onclick=function(){go(ci-1)};
 addEventListener('keydown',function(e){if(location.hash==='#journey'){if(e.key==='ArrowRight')go(ci+1);if(e.key==='ArrowLeft')go(ci-1)}});go(0);
 var io=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting)x.target.classList.add('in')})},{threshold:.15});
